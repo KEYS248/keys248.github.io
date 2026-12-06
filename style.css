@@ -78,13 +78,13 @@ img {
     border-radius: 10px;
 }
 h1 {
-	font: 1.6em 'Source Code Pro', monospace;
+	font: 1.6em 'Cascadia Code' 'Source Code Pro', monospace;
 	margin-bottom: .4em;
 	color: #36648B;
     border-bottom: 1px solid gray;
 }
 h2 {
-	font: 2.5em 'Source Code Pro', monospace;
+	font: 2.5em 'Cascadia Code' 'Source Code Pro', monospace;
 	margin-bottom: .2em;
 }
 h3 {
@@ -99,7 +99,7 @@ p.center {
 p {
 	margin-bottom: 1em;
 }
-a.page_head{
+a.page_head {
 	text-decoration: none;
 	color: #36648B;
 }
@@ -107,7 +107,7 @@ a.page_head:hover {
 	color: #36648B;
 }
 a {
-	color: rgb(184, 126, 84);
+    color: rgb(184, 126, 84);
 }
 a:hover {
 	color: rgb(120, 97, 55);
@@ -188,57 +188,3 @@ blockquote {
 	float: left;
 	margin-right: 10px;
 }
-
-/* CSS for vis.js timeline */
-.vis-item .vis-item-overflow { 
-    overflow: visible; 
-  }
-  .research_roles {
-    background-color: #E1E7FC;
-    border-color: blue;
-    color: blue;
-    font-family: monospace;
-    box-shadow: 0 0 10px gray;
-    word-wrap: break-word;
-  }
-  .vis-item.vis-line.research_roles {
-      border-width: 2px;
-  }
-  .education {
-    background-color: #EDE1FC;
-    border-color: purple;
-    color: purple;
-    font-family: monospace;
-    box-shadow: 0 0 10px gray;
-  }
-  .vis-item.vis-line.education {
-      border-width: 2px;
-  }
-  .employment {
-    background-color: #DCFFD9;
-    border-color: green;
-    color: green;
-    font-family: monospace;
-    box-shadow: 0 0 10px gray;
-  }
-  .vis-item.vis-line.employment {
-      border-width: 2px;
-  }
-  .papers {
-    background-color: #EDEBEB;
-    border-color: black;
-    color: black;
-    font-family: monospace;
-    box-shadow: 0 0 10px gray;
-  }
-  .posters {
-      background-color: #FFF0E5;
-      border-color: #BF4800;
-      color: #BF4800;
-      font-family: monospace;
-      box-shadow: 0 0 10px gray;
-  }
-  .vis-item.vis-line.posters {
-      border-width: 2px;
-  }
-/* end CSS for vis.js timeline */
