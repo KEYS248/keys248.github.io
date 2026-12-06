@@ -133,7 +133,7 @@ pre.correct {
 	border-left-color: green;
 }
 dt {
-	font-size:1.2em;
+	font-size: 1.2em;
 }
 dd {
 	margin-bottom: 0.5em;
@@ -188,3 +188,57 @@ blockquote {
 	float: left;
 	margin-right: 10px;
 }
+
+/* CSS for vis.js timeline */
+.vis-item .vis-item-overflow { 
+    overflow: visible; 
+  }
+  .research_roles {
+    background-color: #E1E7FC;
+    border-color: blue;
+    color: blue;
+    font-family: monospace;
+    box-shadow: 0 0 10px gray;
+    word-wrap: break-word;
+  }
+  .vis-item.vis-line.research_roles {
+      border-width: 2px;
+  }
+  .education {
+    background-color: #EDE1FC;
+    border-color: purple;
+    color: purple;
+    font-family: monospace;
+    box-shadow: 0 0 10px gray;
+  }
+  .vis-item.vis-line.education {
+      border-width: 2px;
+  }
+  .employment {
+    background-color: #DCFFD9;
+    border-color: green;
+    color: green;
+    font-family: monospace;
+    box-shadow: 0 0 10px gray;
+  }
+  .vis-item.vis-line.employment {
+      border-width: 2px;
+  }
+  .papers {
+    background-color: #EDEBEB;
+    border-color: black;
+    color: black;
+    font-family: monospace;
+    box-shadow: 0 0 10px gray;
+  }
+  .posters {
+      background-color: #FFF0E5;
+      border-color: #BF4800;
+      color: #BF4800;
+      font-family: monospace;
+      box-shadow: 0 0 10px gray;
+  }
+  .vis-item.vis-line.posters {
+      border-width: 2px;
+  }
+/* end CSS for vis.js timeline */
