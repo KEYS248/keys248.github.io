@@ -27,64 +27,65 @@
 </script> 
 <body>
 	<div id="header"></div>
+    <nav role="navigation" class="sidenav">
+        <h4 style="text-align: center">Sections</h4>
+        <p style="text-align: center">
+            <a href="#bioinfo-tools">Bioinfo</a><br>
+            <a href="#rosalind-solver">Rosalind</a><br>
+            <a href="#simple-quizzing">Quiz</a><br>
+            <a href="#automated-email">Email</a><br>
+            <a href="#website">Website</a><br>
+            <a href="#terminal-workshop">Terminal</a><br>
+            <a href="#pong">Pong</a><br>
+            <a href="#sticky">Sticky</a>
+        </p>
+    </nav>
 	<main role="main">
         <h2>Code</h2>
-        <section class="content">
-            <dl>
-                <dt><a href="#bioinfo-tools" title="Bioinformatic Tools">Bioinformatic Tools</a> - <a href="https://github.com/KEYS248/bioinfo-tools" title="Bioinformatic Tools" target="_blank">github link</a></dt>
-                <dd>Miscellaneous standalone tools for bioinformatic / computational biology work.</dd>
-                <dt><a href="#rosalind-solver" title="Rosalind Solver">Rosalind Solver</a> - <a href="https://github.com/KEYS248/rosalind-solver" title="Rosalind Solver" target="_blank">github link</a></dt>
-                <dd>A program to solve bioinformatic exercises from the educational Rosalind project.</dd>
-                <dt><a href="#simple-quizzing" title="Simple Quizzing">Simple Quizzing</a> - <a href="https://github.com/KEYS248/simple-quizzing" title="Simply Quizzing Repository" target="_blank">github link</a></dt>
-                <dd>Simple, multiple choice quizzes automatically generated from your notes.</dd>
-                <dt><a href="#automated-email" title="Automated Email">Automated Email</a> - <a href="https://github.com/KEYS248/simple-email-parsing" title="Simple Email Parsing" target="_blank">github link</a></dt>
-                <dd>Programmed an automated email response system with camera integration.</dd>
-                <dt><a href="#website" title="Website">Website</a> - <a href="https://www.github.com/KEYS248/keys248.github.io" title="GitHub Pages Repository" target="_blank">github link</a></dt>
-                <dd>Programmed my own website from scratch.</dd>
-                <dt><a href="#terminal-workshop" title="Terminal Workshop">Terminal Workshop</a> - <a href="https://github.com/BUGS-NYU/TerminalWorkshop" title="Terminal Workshop" target="_blank">github link</a></dt>
-                <dd>Fun exercises to learn the basics of the Unix Terminal.</dd>
-                <dt><a href="#pong" title="Pong">Pong</a> - <a href="https://github.com/KEYS248/pong-papplet" title="Pong PApplet" target="_blank">github link</a></dt>
-                <dd>A simple Java pong game using Processing and PApplet.</dd>
-                <dt><a href="#sticky" title="Sticky">Sticky</a> - <a href="https://github.com/KEYS248/sticky" title="Sticky Game" target="_blank">github link</a></dt>
-                <dd>A challenging text-based Python pick-up-sticks game.</dd>
-            </dl>
-        </section>
-        <section>
+        <section class="border">
             <h2 id="bioinfo-tools">Bioinformatic Tools</h2>
+            <p>Miscellaneous standalone tools for bioinformatic / computational biology work.</p>
             <p>Working in computational biology, you end up creating a lot of automated scripts for various niche bioinformatic problems. In this repository I have a few standalone scripts to share that may be helpful for other computational biologists or bioinformatic people. I have a script to help run the <a href="https://github.com/rujinwang/SCOPE" title="SCOPE Program" target="_blank">SCOPE program</a> for CNV analysis in a more user friendly way. I have a script to help parse the oddly formatted output from the <a href="https://ccb.jhu.edu/software/kraken2/" title="Kraken2 Program" target="_blank">Kraken2 program</a> for taxonomic identification and convert the data into a jtree format which can be analyzed with R. I have a script to parse NCBI RefSeq GenBank annotation data into tab-delimited format. Finally, I have a script based on <a href="https://pubmed.ncbi.nlm.nih.gov/30591557/" title="Blacklisting Variants" target="_blank">a paper about filtering variants by frequency</a>, which allows you to create a blacklist of variants specific to your cohort that are too common to be pathogenic and remove those variants from your list of variants. You can check out or use these programs at <a href="https://github.com/KEYS248/bioinfo-tools" title="Bioinformatic Tools" target="_blank">github.com/KEYS248/bioinfo-tools</a>.</p>
         </section>
-        <section>
+        <section class="border">
             <h2 id="rosalind-solver">Rosalind Solver</h2>
+            <p>A program to solve bioinformatic exercises from the educational Rosalind project.</p>
             <p>The Rosalind project, found at <a href="http://rosalind.info/problems/locations/" title="Rosalind Project" target="_blank">rosalind.info</a>, is designed to teach bioinformatics and programming through educational exercises, inspiring the next generation of computationally empowered biologists. I've started completing some exercises from the project and the program I've written at <a href="https://github.com/KEYS248/rosalind-solver" title="Rosalind Solver" target="_blank">github.com/KEYS248/rosalind-solver</a> implements my solutions for those exercises. Although interested biologists should really attempt the exercises themselves before seeking solutions, my solutions are available here to compare and see how the same problems can be solved in different ways.</p>
         </section>
-        <section>
+        <section class="border">
             <h2 id="simple-quizzing">Simple Quizzing</h2>
+            <p>Simple, multiple choice quizzes automatically generated from your notes.</p>
             <p>These programs automatically generate quizzes based on notes you create on a spreadsheet. One of the programs even allows you to ask for hints. This would be best used when you are expected to know a term based on limited hints of its defintion. You can check out or use the programs at <a href="https://github.com/KEYS248/simple-quizzing" title="Simply Quizzing Repository" target="_blank">github.com/KEYS248/simple-quizzing</a>.</p>
         </section>
-        <section>
+        <section class="border">
             <h2 id="automated-email">Automated Email</h2>
+            <p>Programmed an automated email response system with camera integration.</p>
             <p>I wrote some programs that can automatically read and respond to your emails. There are many possible uses for these types of programs including automated responses to specific messages, being able to control and get notifications on processes being run on remote computers, and pre-written emails scheduled to be sent later.</p>
             <p>Some basic examples for your configuration purposes are on my GitHub repository at <a href="https://github.com/KEYS248/simple-email-parsing" title="Simple Email Parsing" target="_blank">github.com/KEYS248/simple-email-parsing</a>.</p>
             <p>My current setup with this concept has a simple camera integration and continuously reads through inbox emails until it recieves an email requesting a current picture of the room. At this point it takes a picture of the room and attaches that image in a response email to the person requesting. This system can easily be developed further to build a simple home security or monitoring system that continuously takes images of an area and stores them online for remote access.</p>
         </section>
-        <section>
+        <section class="border">
             <h2 id="website">Website</h2>
+            <p>Programmed my own website from scratch.</p>
             <p>I decided to create a space where I could more neatly organize and showcase my various projects. I also wanted to learn some HTML and CSS on my own over a school break using the school's access to Lynda.com.</p>
             <p>I watched a number of their videos, purchased a domain name on Google Domains, wrote my HTML and CSS, and hosted my website on GitHub Pages. The outcome is this current website you are on. The source code is open on GitHub at <a href="https://www.github.com/KEYS248/keys248.github.io" title="GitHub Pages Repository" target="_blank">github.com/KEYS248/keys248.github.io</a></p>
             <p>GitHub Pages is a great way to host your own website in a safe and open way. Because of this I plan to create a walkthrough in the near future in order to guide people through creating their own site using this tool.</p>
         </section>
-        <section>
+        <section class="border">
             <h2 id="terminal-workshop">Terminal Workshop</h2>
+            <p>Fun exercises to learn the basics of the Unix Terminal.</p>
             <p>As part of a club workshop for the NYU BUGS Open Source club, I created some entertaining exercises to teach the basics of the Unix Terminal. The workshop is on GitHub at <a href="https://github.com/BUGS-NYU/TerminalWorkshop" title="Terminal Workshop" target="_blank">github.com/BUGS-NYU/TerminalWorkshop</a>.</p>
             <p>I would say it is easier to learn if you already have some computer science experience or are comfortable with computers in general. Either way, it is without a doubt a very powerful tool for many purposes and worth knowing.</p>
             <p>I have come to love command line interfaces and would highly recommend first starting out by learning some of its history through a Google Slides presentation I've created at <a href="https://bit.ly/BugsTerminal" title="Terminal History" target="_blank">bit.ly/BugsTerminal</a>. After this I would recommend continuing on to the exercises.</p>
         </section>
-        <section>
+        <section class="border">
             <h2 id="pong">Pong</h2>
+            <p>A simple Java pong game using Processing and PApplet.</p>
             <p>As part of an assignment for one of my earliest computer science courses, we were tasked with creating a very simple Java game using Processing and PApplet tools. I found my game entertaining so anyone interested is free to play with it and it may also help them get a better understanding of how Processing and PApplet work. The repository can be found at <a href="https://github.com/KEYS248/pong-papplet" title="Pong PApplet" target="_blank">github.com/KEYS248/pong-papplet</a>.</p>
         </section>
-        <section>
+        <section class="border">
             <h2 id="sticky">Sticky</h2>
+            <p>A challenging text-based Python pick-up-sticks game.</p>
             <p>This was the first program I was proud of and it was a product of my first ever computer science class. The assignment was to create a simple text-based pick up sticks game with an extra credit of making it smart. There is an algorithm to the game and my program makes use of it. The chances of success are 25% if you know the algorithm, but much lower without. Try it out at <a href="https://github.com/KEYS248/sticky" title="Sticky Game" target="_blank">github.com/KEYS248/sticky</a>.</p>
         </section>
 	</main>

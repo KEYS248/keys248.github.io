@@ -24,33 +24,19 @@
         .vis-item .vis-item-overflow { 
             overflow: visible; 
         }
-        .research_roles {
-            background-color: #E1E7FC;
-            border-color: blue;
-            color: blue;
+        .inventions {
+            background-color: #FFDEF9;
+            border-color: pink;
+            color: pink;
             font-family: monospace;
             box-shadow: 0 0 10px gray;
             word-wrap: break-word;
         }
-        .vis-item.vis-line.research_roles {
+        .vis-item.vis-line.inventions {
             border-width: 2px;
-        }
-        .education {
-            background-color: #EDE1FC;
-            border-color: purple;
-            color: purple;
-            font-family: monospace;
-            box-shadow: 0 0 10px gray;
         }
         .vis-item.vis-line.education {
             border-width: 2px;
-        }
-        .employment {
-            background-color: #DCFFD9;
-            border-color: green;
-            color: green;
-            font-family: monospace;
-            box-shadow: 0 0 10px gray;
         }
         .vis-item.vis-line.employment {
             border-width: 2px;
@@ -82,44 +68,50 @@
 </script>
 <body>
 	<div id="header"></div>
+    <nav role="navigation" class="sidenav">
+        <h4 style="text-align: center">Sections</h4>
+        <p style="text-align: center">
+            <a href="#all">ALL</a><br>
+            <a href="#scmicrobe">scMicrobe</a><br>
+            <a href="#anti-pd1">Anti-PD-1</a><br>
+            <a href="#pgt">PGT</a><br>
+            <a href="#cfdna">cfDNA</a><br>
+            <a href="#scmethyl">scMethyl</a><br>
+            <a href="#pta">PTA</a><br>
+            <a href="#gene-therapy-thesis">Gene Therapy</a><br>
+            <a href="#growth-rate-analysis">Yeast Growth</a><br>
+            <a href="#disa-literature-review">DisA</a><br>
+            <a href="#vocal-fold-paralysis">Vocal Fold</a><br>
+            <a href="#microbial-fuel-cells">Microbial Fuel</a>
+        </p>
+    </nav>
 	<main role="main">
 		<h2>Research</h2>
-        <section>
+        <section style="margin-bottom: 50px;">
             <div id="visualization"></div>
             <script type="text/javascript">
                 var groups = new vis.DataSet([
-                    { id: 1, content: "Employment", value: 1, style: "color: green; background-color: #DCFFD9;" },
-                    { id: 2, content: "Education", value: 2, style: "color: purple; background-color: #EDE1FC;" },
-                    { id: 3, content: "Research Roles", value: 3, style: "color: blue; background-color: #E1E7FC;" },
-                    { id: 4, content: "Posters", value: 4, style: "color: #BF4800; background-color: #FFF0E5;" },
-                    { id: 5, content: "Papers", value: 5, style: "color: black; background-color: #EDEBEB;" },
+                    { id: 1, content: "Inventions", value: 1, style: "color: #C734BE; background-color: #FFDEF9;" },
+                    { id: 2, content: "Posters", value: 2, style: "color: #BF4800; background-color: #FFF0E5;" },
+                    { id: 3, content: "Papers", value: 3, style: "color: black; background-color: #EDEBEB;" },
                 ]);
                 var items = new vis.DataSet([
-                    { id: 1, content: "Internal Medicine residency @ Santa Clara Valley Medical Center", start: "2024-06-01", end: "2027-06-30", group: 1, className: "employment" },    
-                    { id: 2, content: "BA in Biology @ NYU with minors in CS, Chemistry, and Judaic studies", start: "2014-09-01", end: "2018-05-31", group: 2, className: "education" },
-                    { id: 3, content: "MS in Biomedical sciences @ Tufts", start: "2018-08-01", end: "2019-05-31", group: 2, className: "education" },
-                    { id: 4, content: "MD @ CUSM", start: "2020-07-01", end: "2024-05-31", group: 2, className: "education" },
-                    { id: 5, content: '<a href="#microbial-fuel-cells">Microbial fuel cell project @ Tel Aviv University<a>', start: "2016-01-01", group: 3, className: "research_roles" },
-                    { id: 6, content: '<a href="#vocal-fold-paralysis">Internship at Biomagnetic Imaging and Speech Neuroscience labs @ UCSF<a>', start: "2016-06-01", group: 3, className: "research_roles" },
-                    { id: 7, content: '<a href="#vocal-fold-paralysis">Internship at Biomagnetic Imaging and Speech Neuroscience labs @ UCSF<a>', start: "2017-03-01", group: 3, className: "research_roles" },
-                    { id: 8, content: '<a href="#growth-rate-analysis">Internship at the Siegal lab for evolutionary biology @ NYU<a>', start: "2017-03-01", group: 3, className: "research_roles" },
-                    { id: 9, content: "Cancer genetics data analysis at the Gawad lab @ Stanford", start: "2019-09-01", end: "2025-06-30", group: 3, className: "research_roles" },
-                    { id: 10, content: "Non-small cell lung cancer research @ Stanford", start: "2025-09-01", end: "2027-06-30", group: 3, className: "research_roles" },
-                    { id: 12, content: '<a href="#growth-rate-analysis">Dean&apos;s undergraduate research poster presentation @ NYU<a>', start: "2018-05-01", group: 4, className: "posters" },
-                    { id: 13, content: '<a href="#anti-pd1">Research symposium @ CUSM<a>', start: "2022-03-01", group: 4, className: "posters" },
-                    { id: 14, content: "Society of Hospital Medicine poster conference", start: "2026-10-01", group: 4, className: "posters" },
-                    { id: 15, content: '<a href="#gene-therapy-thesis">Lentivirus gene therapy literature review for Masters thesis @ Tufts<a>', start: "2019-12-31", group: 5, className: "papers" },
-                    { id: 16, content: "Targeted therapies for CNS metastases in Non-small cell lung cancer review article @ Stanford", start: "2026-12-31", group: 5, className: "papers" },
-                    { id: 17, content: '<a href="#scmicrobe">Near complete genomes from single bacterium - ISME communications<a>', start: "2024-07-12", group: 5, className: "papers" },
-                    { id: 18, content: '<a href="#all">Single cell DNA sequencing for ALL treatment - Preprint<a>', start: "2025-11-14", group: 5, className: "papers" },
-                    { id: 19, content: '<a href="#pgt">Genome-wide embryo screening - Preprint<a>', start: "2022-08-08", group: 5, className: "papers" },
-                    { id: 20, content: '<a href="#cfdna">cfDNA microbe monitoring in ALL - Science Advances<a>', start: "2022-04-20", group: 5, className: "papers" },
-                    { id: 21, content: '<a href="#pta">PTA single cell DNA sequencing improvement - PNAS<a>', start: "2021-06-07", group: 5, className: "papers" },
-                    { id: 22, content: '<a href="#vocal-fold-paralysis">Neural study during laryngeal dystonia - Brain communications<a>', start: "2022-02-11", group: 5, className: "papers" },
-                    { id: 23, content: '<a href="#vocal-fold-paralysis">fMRI study after unilateral vocal fold paralysis treatment - The Laryngoscope<a>', start: "2019-05-09", group: 5, className: "papers" },
-                    { id: 24, content: '<a href="#vocal-fold-paralysis">MEG study after unilateral vocal fold paralysis treatment - The Laryngoscope<a>', start: "2018-12-20", group: 5, className: "papers" },
-                    { id: 25, content: '<a href="#vocal-fold-paralysis">Vocal motor control and auditory processing after unilateral vocal fold paralysis treatment - The Laryngoscope<a>', start: "2018-11-28", group: 5, className: "papers" },
-                    { id: 26, content: '<a href="#disa-literature-review">DisA DNA repair mechanisms in spores @ NYU<a>', start: "2017-12-01", group: 5, className: "papers" },
+                    { id: 11, content: '<a href="#scmethyl">scDNA with epigenetics patent<a>', start: "2022-12-01", group: 1, className: "inventions" },
+                    { id: 12, content: '<a href="#growth-rate-analysis">Dean&apos;s undergraduate research poster presentation @ NYU<a>', start: "2018-05-01", group: 2, className: "posters" },
+                    { id: 13, content: '<a href="#anti-pd1">Research symposium @ CUSM<a>', start: "2022-03-01", group: 2, className: "posters" },
+                    { id: 14, content: "Society of Hospital Medicine poster conference", start: "2026-10-01", group: 2, className: "posters" },
+                    { id: 15, content: '<a href="#gene-therapy-thesis">Lentivirus gene therapy literature review for Masters thesis @ Tufts<a>', start: "2019-12-31", group: 3, className: "papers" },
+                    { id: 16, content: "Targeted therapies for CNS metastases in Non-small cell lung cancer review article @ Stanford", start: "2026-12-31", group: 3, className: "papers" },
+                    { id: 17, content: '<a href="#scmicrobe">Near complete genomes from single bacterium (ISME)<a>', start: "2024-07-12", group: 3, className: "papers" },
+                    { id: 18, content: '<a href="#all">Single cell DNA sequencing for ALL treatment (Preprint)<a>', start: "2025-11-14", group: 3, className: "papers" },
+                    { id: 19, content: '<a href="#pgt">Genome-wide embryo screening (Preprint)<a>', start: "2022-08-08", group: 3, className: "papers" },
+                    { id: 20, content: '<a href="#cfdna">cfDNA microbe monitoring in ALL (Science Advances)<a>', start: "2022-04-20", group: 3, className: "papers" },
+                    { id: 21, content: '<a href="#pta">PTA single cell DNA sequencing improvement (PNAS)<a>', start: "2021-06-07", group: 3, className: "papers" },
+                    { id: 22, content: '<a href="#vocal-fold-paralysis">Neural study during laryngeal dystonia (Brain communications)<a>', start: "2022-02-11", group: 3, className: "papers" },
+                    { id: 23, content: '<a href="#vocal-fold-paralysis">fMRI study after unilateral vocal fold paralysis treatment (Laryngoscope)<a>', start: "2019-05-09", group: 3, className: "papers" },
+                    { id: 24, content: '<a href="#vocal-fold-paralysis">MEG study after unilateral vocal fold paralysis treatment (Laryngoscope)<a>', start: "2018-12-20", group: 3, className: "papers" },
+                    { id: 25, content: '<a href="#vocal-fold-paralysis">Vocal motor control and auditory processing after unilateral vocal fold paralysis treatment (Laryngoscope)<a>', start: "2018-11-28", group: 3, className: "papers" },
+                    { id: 26, content: '<a href="#disa-literature-review">DisA DNA repair mechanisms in spores @ NYU<a>', start: "2017-12-01", group: 3, className: "papers" },
                 ]);
                 var container = document.getElementById("visualization");
                 var options = {
@@ -134,52 +126,40 @@
                 timeline.setItems(items);
             </script>
         </section>
-        <section class="content">
-            <dl>
-                <dt><a href="#all" title="Genome-wide clonal evolution in ALL">Genome-wide clonal evolution in ALL</a></dt>
-                <dd>Longitudinal single-cell genome-wide clonal evolution of pALL.</dd>
-                <dt><a href="#scmicrobe" title="Single cell bacterial DNA sequencing">Single cell bacterial DNA sequencing</a></dt>
-                <dd>scMicrobe PTA: near complete genomes from single bacterial cells.</dd>
-                <dt><a href="#anti-pd1" title="Anti-PD-1 Immunotherapy Resistance">Anti-PD-1 Immunotherapy Resistance</a></dt>
-                <dd>Mutational Landscape of Melanoma Resistance to Anti-PD-1 Immunotherapy.</dd>
-                <dt><a href="#pgt" title="Accurate Preimplantation Genetic Testing">Accurate Preimplantation Genetic Testing</a></dt>
-                <dd>Utilizing the PTA single-cell amplification technology for improved preimplantation genetic testing.</dd>
-                <dt><a href="#cfdna" title="cfDNA Monitoring in ALL">cfDNA Monitoring in ALL</a></dt>
-                <dd>Leukemic and microbial disease burden monitoring in ALL patients using cell-free DNA.</dd>
-                <dt><a href="#scmethyl" title="scMethyl-PTA">scMethyl-PTA</a></dt>
-                <dd>Concurrent and accurate single-cell genomic and epigenomic variant analysis.</dd>
-                <dt><a href="#pta" title="Primary template-directed amplification">Primary template-directed amplification</a></dt>
-                <dd>Innovative biochemical improvements for single-cell whole genome DNA sequencing.</dd>
-                <dt><a href="#gene-therapy-thesis" title="Gene Therapy Thesis">Gene Therapy Thesis</a></dt>
-                <dd>Literature review of tissue- and cell-type specific promoters in lentiviral gene therapy.</dd>
-                <dt><a href="#growth-rate-analysis" title="Growth Rate Analysis">Growth Rate Analysis</a></dt>
-                <dd>Automated data pipeline for measuring cell growth rates.</dd>
-                <dt><a href="#disa-literature-review" title="DisA Literature Review">DisA Literature Review</a></dt>
-                <dd>Literature review of the microbial DNA repair regulator DisA.</dd>
-                <dt><a href="#vocal-fold-paralysis" title="Vocal Fold Paralysis">Vocal Fold Paralysis</a></dt>
-                <dd>Brain networks, vocal motor control, and auditory processing in vocal fold paralysis patients.</dd>
-                <dt><a href="#microbial-fuel-cells" title="Microbial Fuel Cells">Microbial Fuel Cells</a></dt>
-                <dd>Investigating how different anode material can improve voltage capture in MFCs.</dd>
-            </dl>
-        </section>
-        <section>
-            <h2 id="all">Genome-wide clonal evolution in ALL</h2>
-            <p><strong>Connection:</strong> Since September 2019, I've been a data analyst for the <a href="http://gawadlab.org/" title="Gawad Lab" target="_blank".>Gawad Lab</a> at Stanford.</p>
+        <section class="border">
+            <h2 id="all">Nov 2025 - Genome-wide clonal evolution in ALL</h2>
+            <p><strong>Connection:</strong> As part of my work as a data analyst for the <a href="http://gawadlab.org/" title="Gawad Lab" target="_blank".>Gawad Lab</a> at Stanford from September 2019 to June 2025.</p>
             <p><strong>Objective:</strong> To study the true extend of genetic diversity in pALL at the single cell level and understand their role in chemotherapy treatment response.</p>
             <p><strong>Summary:</strong> This study compared traditional bulk sequencing, single-cell exome sequencing, and primary template-directed amplification (PTA) whole genome single-cell sequencing in pALL cell samples. More variations were found in single-cell sequencing techniques than in bulk sequencing, including low-frequency clones that were preferentially selected for during chemotherapy treatment.</p>
             <h4>ISME Communications Link: <a href="https://www.biorxiv.org/content/10.1101/2025.03.19.644196v1" title="ALL paper" target="_blank">Measuring Longitudinal Genome-wide Clonal Evolution of Pediatric Acute Lymphoblastic Leukemia at Single-Cell Resolution</a><br>doi: <a href="https://doi.org/10.1101/2025.03.19.644196" target="_blank">10.1101/2025.03.19.644196</a></h4>
             <p class="center"><img class="center" src="assets/research/pALL_mutation_chemo_response.png" title="Coverage">Figure 6 B - The frequency of mutations varied depending on the chemotherapy and dose, suggesting underlying genetics can result in differences in treatment response</p>
         </section>
-        <section>
-            <h2 id="scmicrobe">Single cell bacterial DNA sequencing</h2>
-            <p><strong>Connection:</strong> Since September 2019, I've been a data analyst for the <a href="http://gawadlab.org/" title="Gawad Lab" target="_blank".>Gawad Lab</a> at Stanford.</p>
+        <section class="border">
+            <h2 id="scmicrobe">July 2024 - Single cell bacterial DNA sequencing</h2>
+            <p><strong>Connection:</strong> As part of my work as a data analyst for the <a href="http://gawadlab.org/" title="Gawad Lab" target="_blank".>Gawad Lab</a> at Stanford from September 2019 to June 2025.</p>
             <p><strong>Objective:</strong> Most bacteria are not culturable in traditional laboratory settings. Accurate DNA sequencing requires a multitude of DNA fragments, either by collecting many genetically identical single cells /  bacteria or by DNA amplification (of which traditional methods for single cell amplification are inaccurate). These facts mean that understanding the genetics of most bacteria was impossible... until now!</p>
             <p><strong>Summary:</strong> We applied the Gawad lab's primary template-directed amplification (PTA) method for single-cell whole-genome DNA amplification to single bacteria. Taxonomically diverse genomes recovered from aquatic and soil microbiomes using PTA had a median completeness of 81%, whereas genomes from standard multiple displacement amplification-based approaches were usually &lt;30% complete. PTA-derived genomes also included more associated viruses and biosynthetic gene clusters.</p>
             <h4>ISME Communications Link: <a href="https://academic.oup.com/ismecommun/article/4/1/ycae085/7712796" title="scMicrobe paper" target="_blank">scMicrobe PTA: near complete genomes from single bacterial cells</a><br>doi: <a href="https://doi.org/10.1093/ismeco/ycae085" target="_blank">10.1093/ismeco/ycae085</a><br>PMID: 39021442</h4>
             <p class="center"><img class="center" src="assets/research/scmicrobe_coverage_gini.png" title="Coverage">Figure 1 A and B - PTA amplication of multiple bacteria resulted in higher coverage (A) and higher equality of coverage across the genome (B) compared to other leading methods</p>
         </section>
-        <section>
-            <h2 id="anti-pd1">Anti-PD-1 Immunotherapy Resistance</h2>
+        <section class="border">
+            <h2 id="pgt">Aug 2022 Accurate Preimplantation Genetic Testing</h2>
+            <p><strong>Connection:</strong> As part of my work as a data analyst for the <a href="http://gawadlab.org/" title="Gawad Lab" target="_blank".>Gawad Lab</a> at Stanford from September 2019 to June 2025.</p>
+            <p><strong>Summary:</strong> Using the Gawad lab's primary template-directed amplification (PTA) method for single-cell whole-genome DNA amplification, we were able to improve the coverage and accuracy in the detection of mutations in early embryo biopsies. This method allows for the detection of aneuploidy, known disease-causing variants, de novo mutations, and the computation of polygenic risk scores (PRSs) for multifactorial diseases. PRSs utilize the information from millions of common genetic variants to estimate the risk of developing certain diseases such as Coronary artery disease (CAD) and Schizophrenia (SZA). These diseases do not stem from a single gene mutation but instead have many factors and thus require large genomic coverage and a trained algorithm to predict risk.</p>
+            <h4>BioArchives Preprint Link: <a href="https://www.biorxiv.org/content/10.1101/2021.07.06.451077v2" title="PGT Preprint" target="_blank">Genome-wide Disease Screening in Early Human Embryos with Primary Template-Directed Amplification</a><br>doi: <a href="https://doi.org/10.1101/2021.07.06.451077" target="_blank">10.1101/2021.07.06.451077</a></h4>
+            <p class="center"><img class="center" src="assets/research/pgt_coverage_accuracy.png" title="PGT Coverage and Accuracy">Figure 1 B C D and E - PTA allows for high genome coverage and high equality of coverage across the genome. Additionally, PTA produces high sensitivity and precision.</p>
+            <p class="center"><img class="center" src="assets/research/pgt_polygenic_risk_score.png" title="PGT Polygenic Risk Score">Figure S3 C - Polygenic risk score (PRS) calculations for a few diseases are shown here for the biopsies and embryos. The biopsies and embryos are generally consistent in their calculations, providing evidence that PRS is a measure we can feasibly calculate from PGT. Our analysis showed embryo S3 as having an increased risk of type 1 diabetes (>=3X odds ratio). These types of calculations bring up many ethical considerations that will have to be confronted and have guidelines produced as methods such as accurate PGT become more commonly used in the near future.</p>
+        </section>
+        <section class="border">
+            <h2 id="cfdna">April 2022 - cfDNA Monitoring in ALL</h2>
+            <p><strong>Connection:</strong> As part of my work as a data analyst for the <a href="http://gawadlab.org/" title="Gawad Lab" target="_blank".>Gawad Lab</a> at Stanford from September 2019 to June 2025.</p>
+            <p><strong>Summary:</strong> This study used cell-free (cfDNA) collected from the peripheral blood of patients undergoing treatment for Acute Lymphoblastic Leukemia (ALL) to test whether we could monitor the two leading causes of mortality in this population: 1) disease persistence/relapse and 2) microbial infection. cfDNA from peripheral blood was compared with bone marrow biopies and cellular bone marrow aspirations. cfDNA was able to detect and monitor disease burden in most patients along with being able to display patterns in burden throughout treatment. The content of variants found in cfDNA was comparable to bone marrow biopsies and provides evidence that invasive biopsies may be unnecessary at diagnosis. Finally, within the microbial dynamics, we found evidence of herpes and polyoma virus reactivation.</p>
+            <h4>Science Advances Link: <a href="https://www.science.org/doi/10.1126/sciadv.abj1360" title="cfDNA Paper" target="_blank">Simultaneous Monitoring of Disease and Microbe Dynamics Through Plasma DNA Sequencing in Pediatric Patients with Acute Lymphoblastic Leukemia</a><br>doi: <a href="https://doi.org/10.1126/sciadv.abj1360" target="_blank">10.1126/sciadv.abj1360</a><br>PMID: 35442732</h4>
+            <p class="center"><img class="center" src="assets/research/cfDNA_vs_bone_marrow.png" title="cfDNA vs Bone Marrow">Figure 2 D - Many of the same pathogenic variants were detected in peripheral blood cfDNA and in bone marrow, along with having unique variants for each method. This suggests both comparments are capturing most of the same variant information.</p>
+            <p class="center"><img class="center" src="assets/research/microbial_identification_method.png" title="Microbial Identification Method">Figure 3 A - We used a novel approach in an attempt to maximize accuracy in the identication of microbial species from peripheral blood cfDNA. We performed a concordance check using 2 microbial identicification methods (Kraken2 and BLAST) along with quality score filtering.</p>
+        </section>
+        <section class="border">
+            <h2 id="anti-pd1">March 2022 - Anti-PD-1 Immunotherapy Resistance</h2>
             <p><strong>Connection:</strong> From September 2021 to November 2021, I completed this small meta-analysis along with a group of my fellow 2nd year medical school peers as our research project for our Academic Research Study course at CUSM.</p>
             <p><strong>Objective:</strong> Understanding the molecular basis of immunotherapy-resistant cancers will allow oncologists to plan more effective cancer treatment regimens. We sought to further study mutations across a number of experiments to determine whether certain mutations drive drug resistance or are especially sensitive to drugs.</p>
             <p><strong>Method:</strong> We looked at the DNA mutations and clinical responses in three experiments involving melanoma treated with Anti-PD-1 immunotherapy and identified mutations shared between patients with similar clinical outcomes.</p>
@@ -187,45 +167,29 @@
             <p><strong>Conclusion:</strong> This analysis provides important correlations between mutations and treatment outcomes which may be used to inform clinical management of melanoma patients based on the mutations present in a patient's tumor biopsy.</p>
             <h4>PDF: <a href="assets/research/anti-pd1_poster.pdf" title="Anti-PD1 Poster" target="_blank">Mutational landscape of melanoma resistance to immune checkpoint inhibitors</a></h4>
         </section>
-        <section>
-            <h2 id="pgt">Accurate Preimplantation Genetic Testing</h2>
-            <p><strong>Connection:</strong> Since September 2019, I've been a data analyst for the <a href="http://gawadlab.org/" title="Gawad Lab" target="_blank".>Gawad Lab</a> at Stanford.</p>
-            <p><strong>Summary:</strong> Using the Gawad lab's primary template-directed amplification (PTA) method for single-cell whole-genome DNA amplification, we were able to improve the coverage and accuracy in the detection of mutations in early embryo biopsies. This method allows for the detection of aneuploidy, known disease-causing variants, de novo mutations, and the computation of polygenic risk scores (PRSs) for multifactorial diseases. PRSs utilize the information from millions of common genetic variants to estimate the risk of developing certain diseases such as Coronary artery disease (CAD) and Schizophrenia (SZA). These diseases do not stem from a single gene mutation but instead have many factors and thus require large genomic coverage and a trained algorithm to predict risk.</p>
-            <h4>BioArchives Preprint Link: <a href="https://www.biorxiv.org/content/10.1101/2021.07.06.451077v2" title="PGT Preprint" target="_blank">Genome-wide Disease Screening in Early Human Embryos with Primary Template-Directed Amplification</a><br>doi: <a href="https://doi.org/10.1101/2021.07.06.451077" target="_blank">10.1101/2021.07.06.451077</a></h4>
-            <p class="center"><img class="center" src="assets/research/pgt_coverage_accuracy.png" title="PGT Coverage and Accuracy">Figure 1 B C D and E - PTA allows for high genome coverage and high equality of coverage across the genome. Additionally, PTA produces high sensitivity and precision.</p>
-            <p class="center"><img class="center" src="assets/research/pgt_polygenic_risk_score.png" title="PGT Polygenic Risk Score">Figure S3 C - Polygenic risk score (PRS) calculations for a few diseases are shown here for the biopsies and embryos. The biopsies and embryos are generally consistent in their calculations, providing evidence that PRS is a measure we can feasibly calculate from PGT. Our analysis showed embryo S3 as having an increased risk of type 1 diabetes (>=3X odds ratio). These types of calculations bring up many ethical considerations that will have to be confronted and have guidelines produced as methods such as accurate PGT become more commonly used in the near future.</p>
-        </section>
-        <section>
-            <h2 id="cfdna">cfDNA Monitoring in ALL</h2>
-            <p><strong>Connection:</strong> Since September 2019, I've been a data analyst for the <a href="http://gawadlab.org/" title="Gawad Lab" target="_blank".>Gawad Lab</a> at Stanford.</p>
-            <p><strong>Summary:</strong> This study used cell-free (cfDNA) collected from the peripheral blood of patients undergoing treatment for Acute Lymphoblastic Leukemia (ALL) to test whether we could monitor the two leading causes of mortality in this population: 1) disease persistence/relapse and 2) microbial infection. cfDNA from peripheral blood was compared with bone marrow biopies and cellular bone marrow aspirations. cfDNA was able to detect and monitor disease burden in most patients along with being able to display patterns in burden throughout treatment. The content of variants found in cfDNA was comparable to bone marrow biopsies and provides evidence that invasive biopsies may be unnecessary at diagnosis. Finally, within the microbial dynamics, we found evidence of herpes and polyoma virus reactivation.</p>
-            <h4>Science Advances Link: <a href="https://www.science.org/doi/10.1126/sciadv.abj1360" title="cfDNA Paper" target="_blank">Simultaneous Monitoring of Disease and Microbe Dynamics Through Plasma DNA Sequencing in Pediatric Patients with Acute Lymphoblastic Leukemia</a><br>doi: <a href="https://doi.org/10.1126/sciadv.abj1360" target="_blank">10.1126/sciadv.abj1360</a><br>PMID: 35442732</h4>
-            <p class="center"><img class="center" src="assets/research/cfDNA_vs_bone_marrow.png" title="cfDNA vs Bone Marrow">Figure 2 D - Many of the same pathogenic variants were detected in peripheral blood cfDNA and in bone marrow, along with having unique variants for each method. This suggests both comparments are capturing most of the same variant information.</p>
-            <p class="center"><img class="center" src="assets/research/microbial_identification_method.png" title="Microbial Identification Method">Figure 3 A - We used a novel approach in an attempt to maximize accuracy in the identication of microbial species from peripheral blood cfDNA. We performed a concordance check using 2 microbial identicification methods (Kraken2 and BLAST) along with quality score filtering.</p>
-        </section>
-        <section>
-            <h2 id="scmethyl">scMethyl-PTA</h2>
-            <p><strong>Connection:</strong> Since September 2019, I've been a data analyst for the <a href="http://gawadlab.org/" title="Gawad Lab" target="_blank".>Gawad Lab</a> at Stanford.</p>
+        <section class="border">
+            <h2 id="scmethyl">Dec 2022 - scMethyl-PTA</h2>
+            <p><strong>Connection:</strong> As part of my work as a data analyst for the <a href="http://gawadlab.org/" title="Gawad Lab" target="_blank".>Gawad Lab</a> at Stanford from September 2019 to June 2025.</p>
             <p><strong>Summary:</strong> Building on primary template-directed amplification explained in the section <a href="https://kleinjdavid.com/research#pta" title="PTA">#pta</a>, we added the ability to concurrently analyze epigenetics using isolation and deamination of the genomic DNA of interest to infer methylation status. Using uracil DNA glycosylase to remove uracil nucleotides before PTA-based genomic amplification and sequencing, we can then use bioinformatic methods to study areas of regulation based on the enrichment of cytosine to thymine variants.</p>
             <h4>Google Patents Link: <a href="https://patents.google.com/patent/WO2023107453A1/" title="scMethyl-PTA" target="_blank">Method for combined genome methylation and variation analyses </a><br>CZ Biohub Link: <a href="https://czbiohub.technologypublisher.com/technology/48064" target="_blank">Method for combined genome methylation and variation analyses</a></h4>
         </section>
-        <section>
-            <h2 id="pta">Primary template-directed amplification</h2>
-            <p><strong>Connection:</strong> Since September 2019, I've been a data analyst for the <a href="http://gawadlab.org/" title="Gawad Lab" target="_blank".>Gawad Lab</a> at Stanford.</p>
+        <section class="border">
+            <h2 id="pta">June 2021 - Primary template-directed amplification</h2>
+            <p><strong>Connection:</strong> As part of my work as a data analyst for the <a href="http://gawadlab.org/" title="Gawad Lab" target="_blank".>Gawad Lab</a> at Stanford from September 2019 to June 2025.</p>
             <p><strong>Summary:</strong> The Gawad Lab developed an innovative biochemical method for single-cell DNA (scDNA) Whole Genome Amplication (WGA) termmed Primary-template Directed Amplification (PTA) that can provide up to 99% accuracy in an even distribution across the entire human genome, a significant improvement over other leading scDNA WGA methods that only achieve 10-20% accuracy due to uneven amplification. This paper describes this novel method, compares it to competing methods, and demonstrates its improved ability to discover mutations and measure mutational rates. PTA is further applied to measure the mutation rates and location of CRISPR off-target sites, a major concern in the use of CRISPR technology.</p>
             <h4>PNAS Link: <a href="https://www.pnas.org/content/118/24/e2024176118" title="PTA Paper" target="_blank">Accurate Genomic Variant Detection in Single Cells with Primary Template-Directed Amplification</a><br>doi: <a href="https://doi.org/10.1073/pnas.2024176118" target="_blank">10.1073/pnas.2024176118</a><br>PMID: 34099548</h4>
             <p class="center"><img class="center" src="assets/research/pta_vs_mda_chr1_distribution.png" title="PTA Distribution">Figure 1 C and D - When compared to the leading method MDA, PTA displays increased depth of coverage and improved equality of distribution across chromosome 1.</p>
             <p class="center"><img class="center" style="width: 60%" src="assets/research/pta_vs_methods_coverage.png" title="PTA Coverage">Figure 2 A - Single-cell PTA displays whole genome coverage comparable to bulk sequencing, exceeding the ability of other leading scDNA WGA methods.</p>
             <p class="center"><img class="center" src="assets/research/pta_vs_methods_sensitivity_precision.png" title="PTA Sensitivity and Precision">Figure 3 A and B - Single-cell PTA displays single nucleotide variation sensitivity and precision comparable to bulk sequencing, exceeding the ability of other leading scDNA WGA methods.</p>
         </section>
-        <section>
-            <h2 id="gene-therapy-thesis">Lentiviral Gene Therapy Literature Review</h2>
+        <section class="border">
+            <h2 id="gene-therapy-thesis">Dec 2019 - Lentiviral Gene Therapy Literature Review</h2>
             <p><strong>Connection:</strong> From August 2019 to December 2019, I completed this literature review to fulfill the thesis requirement needed for full competition of my Tufts Master of Science in Biomedical Sciences.</p>
             <p><strong>Summary:</strong> With the first FDA-approved gene therapy drugs having just been approved in 2017, research and development in gene therapy for the treatment of many genetic diseases is well underway. Designing safe viral vectors has been the largest obstacle in this research, but recent studies utilizing promoters that restrict gene expression to specific tissue- or cell-types show that this modification can increase both safety and efficacy. In this review, I focus on gene therapy that utilizes lentiviruses as viral vectors to deliver transgenes to cells and how using physiological promoters in these vectors is an improvement over traditional viral promoters.</p>
             <h4>PDF: <a href="assets/research/gene_therapy_thesis.pdf" title="Lentiviral gene therapy literature review" target="_blank">Advances in viral vector design: Tissue- and cell-type specific promoters can improve the safety and efficacy of lentiviral gene therapy</a></h4>
         </section>
-        <section>
-            <h2 id="growth-rate-analysis">Growth Rate Analysis</h2>
+        <section class="border">
+            <h2 id="growth-rate-analysis">May 2018 - Growth Rate Analysis</h2>
             <p><strong>Connection:</strong> From September 2017 to May 2018, I programmed the improvements to computational automation involved in this Turbidostat device during my time in the <a href="https://siegal.bio.nyu.edu/" title="Siegal Lab" target="_blank">Siegal Lab</a> at NYU.</p>
             <p><strong>Objective:</strong> Improve the software for an open-source automated liquid cell culturing device, known as a Turbidostat.</p>
             <p><strong>Resources:</strong><br>
@@ -246,15 +210,15 @@
             <p>The programs and tests were presented at the 2018 NYU Dean's Undergraduate Research Program (DURF) Poster Conference. The poster can be found in the PDF below.</p>
             <h4>PDF: <a href="assets/research/growth_rate_analysis_poster.pdf" title="Growth Rate Analysis Poster" target="_blank">Computational tools for growth rate calculation in continuous culture</a></h4>
         </section>
-        <section>
-            <h2 id="disa-literature-review">DisA Literature Review</h2>
+        <section class="border">
+            <h2 id="disa-literature-review">Dec 2017 - DisA Literature Review</h2>
             <p><strong>Connection:</strong> From October 2017 to December 2017, I completed this literature review as the main project for an undergraduate microbiology course at NYU.</p>
             <p><strong>Summary:</strong> Spores exist in a metabolically inactive state that limits their ability to fend off DNA damage that accumulates before germination. It is only in the transition stages between spore and bacteria do DNA repair mechanisms re-active. The regulatory protein DisA has previously been shown to delay sporulation when DNA damage is found, but more recently has been shown to also delay outgrowth of a spore in a similar way. This paper explores recent findings in how DisA works in concert with DNA repair mechanisms, how it communicates regulatory messages, and its connections with other regulatory proteins during the germination stages.</p>
             <h4>PDF: <a href="assets/research/disa_literature_review.pdf" title="DisA literature review" target="_blank">Understanding the DNA repair mechanics
             of germination regulator DisA in <i>Bacillus subtilis</i> spores</a></h4>
         </section>
-        <section>
-            <h2 id="vocal-fold-paralysis">Vocal Fold Paralysis</h2>
+        <section class="border">
+            <h2 id="vocal-fold-paralysis">Nov 2018 to May 2019 - Vocal Fold Paralysis</h2>
             <p><strong>Connection:</strong> From June 2016 to August 2016 and again from June 2017 to August 2017, I contributed to the data analysis and patient coordination during my time in the cooperative UCSF <a href="https://radiology.ucsf.edu/research/labs/biomagnetic-imaging" title="UCSF BIL" target="_blank">Biomagnetic Imaging</a> and <a href="https://speechneuro.ucsf.edu/welcome-speech-neuroscience-lab" title="UCSF SNL" target="_blank" >Speech Neuroscience</a> Labs.</p>
             <h3>Temporal specificity of abnormal neural oscillations during phonatory events in Laryngeal Dystonia</h3>
             <p><strong>Abstract:</strong> Laryngeal Dystonia is a debilitating disorder of voicing in which the laryngeal muscles are intermittently in spasm resulting in involuntary interruptions during speech. This study investigated the timepoints and function of central nervous system activity during phonation. The results confirm the abnormal processing of somatosensory feedback that has been seen in other studies, along with producing several remarkable findings. First, patients have impaired vocal motor activity even before glottal movement onset, suggesting abnormal movement preparation that cannot be ascribed to deficits in vocal performance along with neural abnormalities that are more than just abnormal responses to sensory feedback during phonation. Second, abnormal auditory cortical activity in patients begins even before voice onset, suggesting abnormalities in setting up auditory predictions before the arrival of auditory feedback at voice onset. These findings may help characterize neuroimaging phenotypes and potential therapeutic targets for neuromodulation.</p>
@@ -269,8 +233,8 @@
             <p><strong>Objective:</strong> To evaluate differences in vocal motor control and central auditory processing between treated unilateral vocal fold paralysis (UVFP) and healthy control cohorts. <br><strong>Results:</strong> Vocal motor control was impaired in treated UVFP. The UVFP cohort exhibited a 32.5% reduction in the instantaneous, subconscious compensatory response to pitch feedback perturbation in the interval between 150 ms and 550 ms following onset (P&lt;0.0001, linear mixed effects model). This impairment cannot simply be ascribed to vocal motor capacity insufficiency in the UVFP cohort because both cohorts demonstrated comparable functional capacity to perform the vocal motor task. The UVFP cohort also showed greater propensity for central auditory processing impairment (P&lt;0.05), notably for temporal compression and added noise challenges.</p>
             <h4>The Laryngoscope Link: <a href="https://onlinelibrary.wiley.com/doi/abs/10.1002/lary.27680" title="Vocal Motor Control Paper" target="_blank">Vocal motor control and central auditory impairments in unilateral vocal fold paralysis</a><br>doi: <a href="https://doi.org/10.1002/lary.27680" target="_blank">10.1002/lary.27680</a><br>PMID: 30484858</h4>
         </section>
-        <section>
-            <h2 id="microbial-fuel-cells">Microbial Fuel Cells</h2>
+        <section class="border">
+            <h2 id="microbial-fuel-cells">Jan 2016 - Microbial Fuel Cells</h2>
             <p><strong>Connection:</strong> From January 2016 to May 2016, I completed a research project studying improvements to Microbial fuel cells during my time interning at Tel Aviv University.</p>
             <p><strong>Summary:</strong> Microbial fuel cells (MFCs) utilize the natural metabolism of bacteria for generating electricity. At the end of a normal electron transport chain, the metabolism of organic material drives electrons across the inner mitochondrial membrane, pumping hydrogen into the inter-membrane space for later ATP production, and uses hydrogen and oxygen as final electron acceptors to produce water. In microbial fuel cells, there is an anode that bacteria form a biofilm on and utilize as the final electron acceptor, similar to the final complex in the electron transport chain. The electron runs to a cathode, creating an electrical current that we can utilize, and combines with oxygen at the cathode to produce water. This technology can be used in water treatment plants, where bacteria metabolize waste water and this technology can capture electricity from the process. Currently, MFCs are only able to generate small amounts of energy. I studied the effects of graphite and felt anodes for use in MFCs, as well as which species of bacteria are present within the MFC solution and on the anode. The main conclusion of the experiment was that the felt brush anode produced higher voltage than the graphite.</p>
             <p class="center"><img class="center" src="assets/research/microbial_fuel_cells.png" title="Microbial Fuel Cells">Graphical representation of a microbial fuel cell.</p>

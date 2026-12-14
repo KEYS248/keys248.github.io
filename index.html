@@ -10,7 +10,7 @@
 
       gtag('config', 'G-J14DC0L2GH');
     </script>
-	<title>Home</title>
+	<title>About</title>
 	<meta charset="utf-8">
 	<link href="style.css" rel="stylesheet" type="text/css">
 	<link href="assets/favicon.ico" rel="shortcut icon">
@@ -19,6 +19,45 @@
 	<meta property="og:title" content="KEYS248's Home on the Web" />
     <meta property="og:image" content="assets/meta_preview.png">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script type="text/javascript" src="https://unpkg.com/vis-timeline@latest/standalone/umd/vis-timeline-graph2d.min.js"></script>
+    <link href="https://visjs.github.io/vis-timeline/styles/vis-timeline-graph2d.min.css" rel="stylesheet" type="text/css"/>
+    <style type="text/css">
+        /* custom CSS for vis.js timeline. Needs to be loaded after the basic vis.js CSS vis-timeline-graph2d.min.css*/
+        .vis-item .vis-item-overflow { 
+            overflow: visible; 
+        }
+        .research_roles {
+            background-color: #E1E7FC;
+            border-color: blue;
+            color: blue;
+            font-family: monospace;
+            box-shadow: 0 0 10px gray;
+            word-wrap: break-word;
+        }
+        .vis-item.vis-line.research_roles {
+            border-width: 2px;
+        }
+        .education {
+            background-color: #EDE1FC;
+            border-color: purple;
+            color: purple;
+            font-family: monospace;
+            box-shadow: 0 0 10px gray;
+        }
+        .vis-item.vis-line.education {
+            border-width: 2px;
+        }
+        .employment {
+            background-color: #DCFFD9;
+            border-color: green;
+            color: green;
+            font-family: monospace;
+            box-shadow: 0 0 10px gray;
+        }
+        .vis-item.vis-line.employment {
+            border-width: 2px;
+        }
+    </style>
 </head>
 <script> 
     $(function(){
@@ -30,22 +69,55 @@
 	<div id="header"></div>
 	<main role="main">
         <h2>Home</h2>
-        <section>
-            <!-- Uncomment this line after death <p>This website is preserved and remains active in memory of David Klein who passed away on Month Day, Year at the age of XX.</p>-->
+        <section class="border">
             <p>Welcome! I'm a physician-scientist: a resident physician working in internal medicine and a computational biologist doing oncology research. Check out my research, programming, and art here!</p>
         </section>
-        <section>
+        <section class="border">
             <h2>About</h2>
-            <p><img class="left" src="assets/index/hacker.jpg" align="left">Isn't it crazy how for every human cell in our body we have the same amount of microbes living on or in us?<sup>1</sup> It's incredible how immune system B cells perform evolution on themselves, adapting to pathogens by increasing the affinity of their antibodies through deliberate genetic mutations to better detect invaders.<sup>2</sup> It's crazy how math can be used to simulate evolution <i>in silico</i>, such as having AIs learn, adapt to opponents, and even manipulate the physics of their environment to the surprise of the program designers.<sup>3</sup> Basically, I'm fascinated by carbon-based and silicon-based life. It's exciting to combine Biology and Computer Science, use computational tools to elevate biomedical research, contribute to humanity in ways neither of these disciplines could accomplish on their own, and get us all closer to a post-scarcity economy. Catch me in the library.</p>
+            <p><img class="left" src="assets/index/hacker.jpg">Isn't it crazy how for every human cell in our body we have the same amount of microbes living on or in us?<sup>1</sup> It's incredible how immune system B cells perform evolution on themselves, adapting to pathogens by increasing the affinity of their antibodies through deliberate genetic mutations to better detect invaders.<sup>2</sup> It's crazy how math can be used to simulate evolution <i>in silico</i>, such as having AIs learn, adapt to opponents, and even manipulate the physics of their environment to the surprise of the program designers.<sup>3</sup> Basically, I'm fascinated by carbon-based and silicon-based life. It's exciting to combine Biology and Computer Science, use computational tools to elevate biomedical research, contribute to humanity in ways neither of these disciplines could accomplish on their own, and get us all closer to a post-scarcity economy. Catch me in the library.</p>
             <p style="font-size: 60%;">1. Sender R, Fuchs S, Milo R. Revised Estimates for the Number of Human and Bacteria Cells in the Body. PLoS Biol. 2016;14(8):e1002533. Published 2016 Aug 19. <a href="http://doi.org/10.1371/journal.pbio.1002533" title="Bacteria Estimations" target="_blank">http://doi.org/10.1371/journal.pbio.1002533</a>.<br>2. Maul RW, Gearhart PJ. AID and Somatic Hypermutation. Adv Immunol. 2010;105:159-191. <a href="http://doi.org/10.1016/S0065-2776(10)05006-6" title="Somatic Hypermutation" target="_blank">http://doi.org/10.1016/S0065-2776(10)05006-6</a>.<br>3. Baker B, Kanitscheider I, Markov T, et al. Emergent Tool Use From Multi-Agent Autocurricula. September 2019. <a href="http://arxiv.org/abs/1909.07528" title="Emergent AI" target="_blank">http://arxiv.org/abs/1909.07528</a>.</p>
         </section>
-        <section>
+        <section class="border">
+            <h2>Timeline</h2>
+            <div id="visualization"></div>
+            <script type="text/javascript">
+                var groups = new vis.DataSet([
+                    { id: 1, content: "Employment", value: 1, style: "color: green; background-color: #DCFFD9;" },
+                    { id: 2, content: "Education", value: 2, style: "color: purple; background-color: #EDE1FC;" },
+                    { id: 3, content: "Research Roles", value: 3, style: "color: blue; background-color: #E1E7FC;" },
+                ]);
+                var items = new vis.DataSet([
+                    { id: 1, content: "Internal Medicine residency @ Santa Clara Valley Medical Center", start: "2024-06-01", end: "2027-06-30", group: 1, className: "employment" },    
+                    { id: 2, content: "BA in Biology @ NYU with minors in CS, Chemistry, and Judaic studies", start: "2014-09-01", end: "2018-05-31", group: 2, className: "education" },
+                    { id: 3, content: "MS in Biomedical sciences @ Tufts", start: "2018-08-01", end: "2019-05-31", group: 2, className: "education" },
+                    { id: 4, content: "MD @ CUSM", start: "2020-07-01", end: "2024-05-31", group: 2, className: "education" },
+                    { id: 5, content: '<a href="research.html#microbial-fuel-cells">Microbial fuel cell project @ Tel Aviv University<a>', start: "2016-01-01", group: 3, className: "research_roles" },
+                    { id: 6, content: '<a href="research.html#vocal-fold-paralysis">Internship at Biomagnetic Imaging and Speech Neuroscience labs @ UCSF<a>', start: "2016-06-01", group: 3, className: "research_roles" },
+                    { id: 7, content: '<a href="research.html#vocal-fold-paralysis">Internship at Biomagnetic Imaging and Speech Neuroscience labs @ UCSF<a>', start: "2017-03-01", group: 3, className: "research_roles" },
+                    { id: 8, content: '<a href="research.html#growth-rate-analysis">Internship at the Siegal lab for evolutionary biology @ NYU<a>', start: "2017-03-01", group: 3, className: "research_roles" },
+                    { id: 9, content: "Cancer genetics data analysis at the Gawad lab @ Stanford", start: "2019-09-01", end: "2025-06-30", group: 3, className: "research_roles" },
+                    { id: 10, content: "Non-small cell lung cancer research @ Stanford", start: "2025-09-01", end: "2027-06-30", group: 3, className: "research_roles" },
+                ]);
+                var container = document.getElementById("visualization");
+                var options = {
+                    showCurrentTime: false,
+                    groupOrder: function (a, b) {
+                        return a.value - b.value;
+                    },
+                };
+                var timeline = new vis.Timeline(container);
+                timeline.setOptions(options);
+                timeline.setGroups(groups);
+                timeline.setItems(items);
+            </script>
+        </section>
+        <section class="border">
             <h2>Interests</h2>
             <p>I promote the philosophies of Open Source that encourage collaboration in the fields of software development, biomedical research, and engineering. Open Source allows a project to get exposed to a larger audience of interested professionals so that the project can be further developed, secured, tested, and equipped for more tasks than what a single propietary group of people could accomplish. I helped start a club to promote these practices at <a href="https://bugs-nyu.github.io/" title="BUGS Website" target="_blank">bugs-nyu.github.io</a>.</p>
-            <p>I'm also a cinephile so if you are looking for a film recommendation, check out my <a href="films" title="Favorite Film List">list of favorite films</a>. I mainly read science fiction books, but occasionally read other great books. If you want some of those recommendations check out my <a href="books" title="Favorite Book List">list of favorite books</a>. I periodically update a playlist of my latest music recommendations for your listening pleasure, found below.<br><iframe width="560" height="315" src="https://www.youtube.com/embed/videoseries?si=T0EIvYKGwifbNXnD&amp;list=PLnF_JoWKLZ7dBBhj8YhSv0BG9wH22IdZT" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><br><iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/5RxAhI442YRQGboJDWlWhX?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></p>
+            <p>I'm also a cinephile so if you are looking for a film recommendation, check out my <a href="films" title="Favorite Film List">list of favorite films</a>. I mainly read science fiction books, but occasionally read other great books. If you want some of those recommendations check out my <a href="books" title="Favorite Book List">list of favorite books</a>. There are also  some games I enjoy playing with my significant others and friends you can find on my <a href="games" title="Favorite Games List">list of favorite games</a>. I also periodically update a playlist of my latest music recommendations for your listening pleasure, found below.<br><iframe width="560" height="315" src="https://www.youtube.com/embed/videoseries?si=T0EIvYKGwifbNXnD&amp;list=PLnF_JoWKLZ7dBBhj8YhSv0BG9wH22IdZT" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><br><iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/5RxAhI442YRQGboJDWlWhX?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></p>
             <p>Finally, through the navigation panel on the right hand side of this page, you can explore my <a href="creative" title="Creative">creative</a>, <a href="research" title="Research">research</a>, or <a href="code" title="Code">programming</a> pursuits.</p>
         </section>
-        <section>
+        <section class="border">
             <h2>Connect</h2>
             <h3>GitHub</h3>
             <p><a href="https://www.github.com/KEYS248" title="GitHub" target="_blank">github.com/KEYS248</a></p>
