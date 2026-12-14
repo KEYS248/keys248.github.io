@@ -73,13 +73,13 @@ body {
 }
 .sidenav {
     padding: 15px;
-    /*box-shadow: 5px 10px #888888;*/
+    /* box-shadow: 5px 10px #888888; */
 	background: white;
 	color: #666;
 	position: fixed;
     font-size: 1.2em;
-	/*top: 5%;
-	right: 5%;*/
+	/* top: 5%;
+	right: 5%; */
     top: 20px;
     right: 30px;
     z-index: 99;
@@ -96,8 +96,8 @@ body {
 	font-size: 0.8em;
 	color: #666;
 	position: fixed;
-	/*top: 80%;
-	right: 5%;*/
+	/* top: 80%;
+	right: 5%; */
     top: 20px;
     right: 30px;
     z-index: 99;
@@ -213,7 +213,7 @@ td, th {
 }
 aside {
 	padding: 1em;
-	background: ##53688a;
+	background: #53688a;
 	color: white;
 	margin-bottom: 1em;
 }
